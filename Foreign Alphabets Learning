@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(AlphabetApp());
+
+class AlphabetApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Foreign Alphabets Learning',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: AlphabetHomePage(),
+    );
+  }
+}
+
+class AlphabetHomePage extends StatelessWidget {
+  final List<AlphabetLetter> letters = [
+    AlphabetLetter(name: 'Alpha', imagePath: 'assets/alpha.png'),
+    AlphabetLetter(name: 'Beta', imagePath: 'assets/beta.png'),
+    AlphabetLetter(name: 'Gamma', imagePath: 'assets/gamma.png'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Learn Foreign Alphabets'),
+      ),
+      body: ListView.builder(
+        itemCount: letters.length,
+        itemBuilder: (context, index) {
+          final letter = letters[index];
+          return Card(
+            child: ListTile(
+              title: Text(letter.name),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => LetterDetailPage(letter: letter),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class LetterDetailPage extends StatelessWidget {
+  final AlphabetLetter letter;
+
+  LetterDetailPage({required this.letter});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(letter.name),
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              letter.imagePath,
+              width: 200,
+              height: 200,
+            ),
+            SizedBox(height: 20),
+            Text(
+              letter.name,
+              style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class AlphabetLetter {
+  final String name;
+  final String imagePath;
+
+  AlphabetLetter({required this.name, required this.imagePath});
+}
